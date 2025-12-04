@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Hồ Sơ - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-gold': '#ffd700',
+                        'ali-gray': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-ali-gray w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full py-8 px-4 sm:px-6 lg:px-8">
+        
+        <div class="container mx-auto max-w-7xl">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <aside class="lg:col-span-1 space-y-6" data-aos="fade-right">
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="p-6 text-center border-b border-gray-100">
+                            <div class="relative w-24 h-24 mx-auto mb-4">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Avatar" class="w-full h-full rounded-full object-cover border-4 border-ali-light-red">
+                                <button class="absolute bottom-0 right-0 w-8 h-8 bg-gray-100 rounded-full border border-white flex items-center justify-center text-gray-600 hover:text-ali-red hover:bg-white transition shadow-sm">
+                                    <i class="bi bi-camera-fill text-sm"></i>
+                                </button>
+                            </div>
+                            
+                            <h2 class="text-lg font-extrabold text-ali-dark mb-2">Nguyễn Văn A</h2>
+                            
+                            <div class="flex justify-center gap-2 mb-6">
+                                <span class="px-3 py-1 bg-gray-200 text-gray-600 text-xs font-bold rounded">Member</span>
+                                <span class="px-3 py-1 bg-cyan-500 text-white text-xs font-bold rounded">Khách hàng</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 text-center mb-6">
+                                <div>
+                                    <div class="text-xl font-bold text-ali-red">12</div>
+                                    <div class="text-xs text-gray-500">Tổng đơn hàng</div>
+                                </div>
+                                <div>
+                                    <div class="text-xl font-bold text-ali-red">15.5tr</div>
+                                    <div class="text-xs text-gray-500">Tổng chi tiêu</div>
+                                </div>
+                            </div>
+
+                            <div class="text-left">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-500">Cần <strong class="text-ali-red">4.500.000đ</strong> để lên hạng Vàng</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-ali-red h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav class="p-4 space-y-1">
+                            <a href="#" class="block px-4 py-3 rounded-xl bg-ali-red text-white font-bold text-sm shadow-md flex justify-between items-center">
+                                <span>Thông tin tài khoản</span>
+                                <i class="bi bi-person-fill"></i>
+                            </a>
+                            <a href="#" class="block px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-ali-red font-medium text-sm transition-colors flex justify-between items-center">
+                                <span>Ưu đãi Thành viên</span>
+                                <i class="bi bi-gift"></i>
+                            </a>
+                            <a href="#" class="block px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-ali-red font-medium text-sm transition-colors flex justify-between items-center">
+                                <span>Ví của tôi</span>
+                                <i class="bi bi-wallet2"></i>
+                            </a>
+                            <a href="#" class="block px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-ali-red font-medium text-sm transition-colors flex justify-between items-center">
+                                <span>Lượt giới thiệu</span>
+                                <i class="bi bi-share"></i>
+                            </a>
+                            <a href="#" class="block px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-ali-red font-medium text-sm transition-colors flex justify-between items-center">
+                                <span>Lịch sử giao dịch</span>
+                                <i class="bi bi-clock-history"></i>
+                            </a>
+                            <a href="#" class="block px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-ali-red font-medium text-sm transition-colors flex justify-between items-center">
+                                <span>Lịch sử mua hàng</span>
+                                <i class="bi bi-bag-check"></i>
+                            </a>
+                            <a href="#" class="block px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-ali-red font-medium text-sm transition-colors flex justify-between items-center mt-4 border-t border-gray-100">
+                                <span>Đăng xuất</span>
+                                <i class="bi bi-box-arrow-right"></i>
+                            </a>
+                        </nav>
+                    </div>
+
+                </aside>
+
+                <div class="lg:col-span-3 space-y-6" data-aos="fade-left">
+                    
+                    <div class="bg-red-50 border border-red-100 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div class="text-sm text-ali-dark">
+                            Vui lòng cập nhật đầy đủ thông tin để có trải nghiệm tốt hơn.
+                        </div>
+                        <button class="text-xs font-bold text-ali-red hover:text-ali-dark hover:underline whitespace-nowrap">
+                            Cập nhật ngay
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+                        <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+                            <h3 class="text-xl font-bold text-ali-dark">Thông tin cá nhân</h3>
+                            <button class="text-sm font-bold text-ali-red hover:text-ali-dark flex items-center gap-1 transition-colors">
+                                <i class="bi bi-pencil-square"></i> Cập nhật
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Họ và tên</label>
+                                <div class="text-ali-dark font-semibold text-sm">Nguyễn Văn A</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Số điện thoại</label>
+                                <div class="text-ali-dark font-semibold text-sm">0905 123 456</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Email</label>
+                                <div class="text-ali-dark font-semibold text-sm">nguyenvana@email.com</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Thẻ căn cước</label>
+                                <div class="text-ali-dark font-semibold text-sm">04809xxxxxxx</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Ngày sinh</label>
+                                <div class="text-ali-dark font-semibold text-sm">01/01/1995</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Giới tính</label>
+                                <div class="text-ali-dark font-semibold text-sm">Nam</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Tên đăng nhập</label>
+                                <div class="text-ali-dark font-semibold text-sm">nguyenvana</div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Tên hiển thị</label>
+                                <div class="text-ali-dark font-semibold text-sm">Nguyễn Văn A</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-ali-dark">Mật khẩu</h3>
+                            <button class="text-sm font-bold text-ali-red hover:text-ali-dark transition-colors">
+                                Thay đổi
+                            </button>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4 text-sm text-ali-dark border border-gray-100">
+                            Để bảo mật tài khoản, bạn nên thay đổi mật khẩu định kỳ 03 tháng/lần.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. KIỂM TRA ĐĂNG NHẬP
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userInfoRaw = localStorage.getItem('userInfo');
+
+            if (!isLoggedIn || !userInfoRaw) {
+                // Nếu chưa đăng nhập -> Chuyển về trang đăng nhập
+                window.location.href = 'dang-nhap.html';
+                return;
+            }
+        });
+    </script>
+
+</body>
+</html>

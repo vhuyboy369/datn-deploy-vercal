@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-gold': '#ffd700',
+                        'ali-gray': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* Custom Radio Button cho phương thức thanh toán */
+        .payment-method-radio:checked + div {
+            border-color: #d40511;
+            background-color: #fcede8;
+        }
+        .payment-method-radio:checked + div .radio-indicator {
+            border-color: #d40511;
+            background-color: #d40511;
+            box-shadow: inset 0 0 0 3px white;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-ali-gray w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full py-12 px-4 sm:px-6 lg:px-8">
+        
+        <div class="container mx-auto max-w-7xl">
+            
+            <div class="mb-8" data-aos="fade-down">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-ali-dark">
+                    Thanh Toán
+                </h1>
+                <p class="text-gray-500 mt-2">Vui lòng kiểm tra thông tin trước khi đặt hàng.</p>
+            </div>
+
+            <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="flex flex-col lg:flex-row gap-8">
+                
+                <div class="w-full lg:w-3/5" data-aos="fade-up">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+                        <h2 class="text-xl font-bold text-ali-dark mb-6 border-b border-gray-100 pb-4">
+                            Thông tin thanh toán
+                        </h2>
+                        
+                        <div class="space-y-5">
+                            <div>
+                                <label for="fullname" class="block text-sm font-bold text-gray-700 mb-1">Họ và tên <span class="text-ali-red">*</span></label>
+                                <input type="text" id="fullname" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none transition-all" placeholder="Nguyễn Văn A">
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="phone" class="block text-sm font-bold text-gray-700 mb-1">Số điện thoại <span class="text-ali-red">*</span></label>
+                                    <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none transition-all" placeholder="09xxxxxxx">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-bold text-gray-700 mb-1">Địa chỉ email <span class="text-ali-red">*</span></label>
+                                    <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none transition-all" placeholder="contact@alidigi.vn">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="address" class="block text-sm font-bold text-gray-700 mb-1">Địa chỉ nhận hàng <span class="text-ali-red">*</span></label>
+                                <input type="text" id="address" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none transition-all" placeholder="Số nhà, đường, phường/xã...">
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Tỉnh / Thành phố <span class="text-ali-red">*</span></label>
+                                    <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none bg-white">
+                                        <option value="">Chọn Tỉnh/Thành</option>
+                                        <option value="hn">Hà Nội</option>
+                                        <option value="hcm">TP. Hồ Chí Minh</option>
+                                        <option value="dn" selected>Đà Nẵng</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-1">Quận / Huyện <span class="text-ali-red">*</span></label>
+                                    <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none bg-white">
+                                        <option value="">Chọn Quận/Huyện</option>
+                                        <option value="hc" selected>Hải Châu</option>
+                                        <option value="tk">Thanh Khê</option>
+                                        <option value="nhs">Ngũ Hành Sơn</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="note" class="block text-sm font-bold text-gray-700 mb-1">Ghi chú đơn hàng (Tùy chọn)</label>
+                                <textarea id="note" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none transition-all" placeholder="Ví dụ: Giao hàng giờ hành chính..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-2/5" data-aos="fade-left" data-aos-delay="100">
+                    
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+                        <h2 class="text-xl font-bold text-ali-dark mb-4">Đơn hàng của bạn</h2>
+                        
+                        <div class="max-h-60 overflow-y-auto pr-2 custom-scrollbar mb-4 space-y-4" id="order-items-list">
+                            </div>
+
+                        <div class="border-t border-gray-100 pt-4 space-y-2">
+                            <div class="flex justify-between text-gray-600 text-sm">
+                                <span>Tạm tính</span>
+                                <span id="subtotal-price" class="font-medium">0 ₫</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600 text-sm">
+                                <span>Phí vận chuyển</span>
+                                <span class="font-medium text-green-600">Miễn phí</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-gray-100 mt-2">
+                                <span class="font-bold text-ali-dark text-lg">Tổng cộng</span>
+                                <span id="total-price" class="font-bold text-ali-red text-2xl">0 ₫</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <h2 class="text-xl font-bold text-ali-dark mb-4">Phương thức thanh toán <span class="text-ali-red">*</span></h2>
+                        
+                        <div class="space-y-3">
+                            
+                            <label class="block cursor-pointer group">
+                                <input type="radio" name="payment_method" value="cod" class="payment-method-radio hidden" checked>
+                                <div class="flex items-center p-4 rounded-xl border border-gray-200 transition-all hover:border-ali-red">
+                                    <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center mr-3 radio-indicator bg-white"></div>
+                                    <div class="flex-grow">
+                                        <span class="font-bold text-ali-dark block">Thanh toán khi nhận hàng (COD)</span>
+                                        <span class="text-xs text-gray-500">Trả tiền mặt khi giao hàng tận nơi.</span>
+                                    </div>
+                                    <i class="bi bi-cash-coin text-2xl text-ali-red"></i>
+                                </div>
+                            </label>
+
+                            <label class="block cursor-pointer group">
+                                <input type="radio" name="payment_method" value="bank" class="payment-method-radio hidden">
+                                <div class="flex items-center p-4 rounded-xl border border-gray-200 transition-all hover:border-ali-red">
+                                    <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center mr-3 radio-indicator bg-white"></div>
+                                    <div class="flex-grow">
+                                        <span class="font-bold text-ali-dark block">Chuyển khoản ngân hàng</span>
+                                        <span class="text-xs text-gray-500">Quét mã VietQR tự động.</span>
+                                    </div>
+                                    <i class="bi bi-bank text-2xl text-blue-600"></i>
+                                </div>
+                            </label>
+
+                            <label class="block cursor-pointer group">
+                                <input type="radio" name="payment_method" value="momo" class="payment-method-radio hidden">
+                                <div class="flex items-center p-4 rounded-xl border border-gray-200 transition-all hover:border-ali-red">
+                                    <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center mr-3 radio-indicator bg-white"></div>
+                                    <div class="flex-grow">
+                                        <span class="font-bold text-ali-dark block">Ví MoMo</span>
+                                        <span class="text-xs text-gray-500">Thanh toán siêu tốc qua App MoMo.</span>
+                                    </div>
+                                    <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" class="h-6 w-auto object-contain">
+                                </div>
+                            </label>
+                             <label class="block cursor-pointer group">
+                                <input type="radio" name="payment_method" value="zalopay" class="payment-method-radio hidden">
+                                <div class="flex items-center p-4 rounded-xl border border-gray-200 transition-all hover:border-ali-red">
+                                    <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center mr-3 radio-indicator bg-white"></div>
+                                    <div class="flex-grow">
+                                        <span class="font-bold text-ali-dark block">Ví ZaloPay</span>
+                                        <span class="text-xs text-gray-500">Thanh toán qua ZaloPay/Zalo.</span>
+                                    </div>
+                                    <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/10/Logo-ZaloPay-Square.png" class="h-6 w-auto object-contain">
+                                </div>
+                            </label>
+
+                            <label class="block cursor-pointer group">
+                                <input type="radio" name="payment_method" value="card" class="payment-method-radio hidden">
+                                <div class="flex items-center p-4 rounded-xl border border-gray-200 transition-all hover:border-ali-red">
+                                    <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center mr-3 radio-indicator bg-white"></div>
+                                    <div class="flex-grow">
+                                        <span class="font-bold text-ali-dark block">Thẻ Quốc Tế</span>
+                                        <span class="text-xs text-gray-500">Visa, MasterCard, JCB...</span>
+                                    </div>
+                                    <div class="flex gap-1 text-2xl text-gray-600">
+                                        <i class="bi bi-credit-card-2-front"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                        </div>
+
+                        <div class="mt-6">
+                            <button type="submit" id="btn-place-order" class="w-full py-3.5 bg-ali-red text-white font-bold rounded-xl shadow-lg hover:bg-white hover:text-ali-red border-2 border-ali-red transition-all duration-300 text-lg uppercase tracking-wide">
+                                Đặt Hàng
+                            </button>
+                            <p class="text-xs text-gray-500 text-center mt-3">
+                                Bằng cách đặt hàng, bạn đồng ý với <a href="#" class="text-ali-red underline">điều khoản dịch vụ</a> của chúng tôi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        // 1. Dữ liệu mẫu (Mock Data - 5 Sản phẩm)
+        const cartData = [
+            { id: 1, name: "Khóa học SEO Master 2025", price: 5000000, quantity: 1 },
+            { id: 2, name: "Dịch vụ Content Marketing (Gói Basic)", price: 3500000, quantity: 1 },
+            { id: 3, name: "Ebook: Bí mật Facebook Ads", price: 199000, quantity: 2 },
+            { id: 4, name: "Tư vấn chiến lược Digital (1h)", price: 1000000, quantity: 1 },
+            { id: 5, name: "Template Landing Page chuyển đổi cao", price: 500000, quantity: 1 }
+        ];
+
+        // Format tiền tệ
+        const formatCurrency = (amount) => {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount).replace('₫', 'đ');
+        };
+
+        // 2. Render Đơn hàng
+        const renderOrderSummary = () => {
+            const listContainer = document.getElementById('order-items-list');
+            let subtotal = 0;
+
+            listContainer.innerHTML = ''; // Clear
+
+            cartData.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const itemHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="pr-2">
+                            <p class="text-sm font-bold text-ali-dark line-clamp-2">${item.name}</p>
+                            <p class="text-xs text-gray-500">x ${item.quantity}</p>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700 whitespace-nowrap">${formatCurrency(itemTotal)}</span>
+                    </div>
+                `;
+                listContainer.innerHTML += itemHTML;
+            });
+
+            // Update Total
+            document.getElementById('subtotal-price').innerText = formatCurrency(subtotal);
+            document.getElementById('total-price').innerText = formatCurrency(subtotal);
+        };
+
+        // 3. Xử lý Đặt hàng
+        const handlePlaceOrder = (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('btn-place-order');
+            const originalText = btn.innerText;
+
+            // Loading effect
+            btn.innerHTML = '<i class="bi bi-arrow-repeat animate-spin mr-2"></i> Đang xử lý...';
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            // Giả lập call API
+            setTimeout(() => {
+                // Success
+                alert("🎉 Đặt hàng thành công! Mã đơn hàng của bạn là #ALI8888. Chúng tôi sẽ liên hệ sớm nhất.");
+                btn.innerHTML = originalText;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                
+                // Redirect hoặc Reset (Demo)
+                window.location.href = "/"; 
+            }, 2000);
+        };
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOrderSummary();
+        });
+
+    </script>
+
+</body>
+</html>

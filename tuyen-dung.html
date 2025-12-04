@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển Dụng - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-gold': '#ffd700',
+                        'ali-gray': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* Custom Scrollbar cho Modal */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d40511; border-radius: 4px; }
+
+        /* Badge Hết hạn (Ribbon) */
+        .expired-ribbon {
+            position: absolute;
+            top: 20px;
+            right: -45px;
+            background-color: #757678;
+            color: #ffffff;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* Badge Ưu tiên (Ribbon) */
+        .priority-ribbon {
+            position: absolute;
+            top: 20px;
+            left: -45px;
+            background-color: #d40511;
+            color: #ffd700;
+            padding: 5px 40px;
+            transform: rotate(-45deg);
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* Hiệu ứng Grayscale cho job hết hạn */
+        .job-card-expired img { filter: grayscale(100%); }
+        
+        /* Modal Animation */
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: all 0.3s ease-out; }
+        .modal-exit { opacity: 1; transform: scale(1); }
+        .modal-exit-active { opacity: 0; transform: scale(0.95); transition: all 0.2s ease-in; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-ali-gray w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full overflow-hidden">
+
+        <section class="py-16 bg-gradient-to-br from-[#fef5f5] to-white relative overflow-hidden">
+            <div class="container mx-auto px-4 text-center relative z-10" data-aos="fade-down">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-ali-dark mb-4">
+                    Gia Nhập <span class="text-ali-red">ALI DIGITAL VIỆT NAM</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Nơi những tài năng trẻ được trao cơ hội để tỏa sáng và cùng chúng tôi chinh phục những đỉnh cao mới trong thế giới số.
+                </p>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-4 py-12 max-w-7xl">
+            
+            <section class="mb-16">
+                <div class="mb-8" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold text-ali-red border-l-4 border-ali-dark pl-4">Tuyển Dụng Đang Mở</h2>
+                    <p class="text-gray-600 mt-2 pl-5">Các vị trí đang tìm kiếm đồng đội mới.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div class="group" data-aos="fade-up" data-aos-delay="0">
+                        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:-translate-y-2 hover:shadow-xl transition-all duration-300 h-full flex flex-col relative">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                                <div class="priority-ribbon">Ưu tiên</div>
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="text-xl font-bold text-ali-dark mb-1">SEO Manager</h3>
+                                <p class="text-ali-red font-semibold text-sm mb-4">Full-time / TP.HCM</p>
+                                
+                                <div class="space-y-2 text-sm text-gray-600 mb-6">
+                                    <div class="flex items-center"><i class="bi bi-briefcase mr-2 text-ali-red"></i> <span>Offline (Văn phòng)</span></div>
+                                    <div class="flex items-center"><i class="bi bi-people mr-2 text-ali-red"></i> <span>Số lượng: 01</span></div>
+                                    <div class="flex items-center"><i class="bi bi-gender-ambiguous mr-2 text-ali-red"></i> <span>Nam/Nữ</span></div>
+                                    <div class="flex items-center"><i class="bi bi-calendar-check mr-2 text-ali-red"></i> <span>Hạn: 30/12/2025</span></div>
+                                </div>
+
+                                <div class="mt-auto">
+                                    <button onclick="openModal('modal-job-1')" class="w-full py-2.5 rounded-xl border-2 border-ali-red bg-ali-red text-white font-bold hover:bg-white hover:text-ali-red transition-all duration-300">
+                                        Xem Chi Tiết
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:-translate-y-2 hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="text-xl font-bold text-ali-dark mb-1">Content Creator</h3>
+                                <p class="text-ali-red font-semibold text-sm mb-4">Full-time / Remote</p>
+                                
+                                <div class="space-y-2 text-sm text-gray-600 mb-6">
+                                    <div class="flex items-center"><i class="bi bi-briefcase mr-2 text-ali-red"></i> <span>Online/Offline</span></div>
+                                    <div class="flex items-center"><i class="bi bi-people mr-2 text-ali-red"></i> <span>Số lượng: 03</span></div>
+                                    <div class="flex items-center"><i class="bi bi-gender-ambiguous mr-2 text-ali-red"></i> <span>Nam/Nữ</span></div>
+                                    <div class="flex items-center"><i class="bi bi-calendar-check mr-2 text-ali-red"></i> <span>Hạn: 15/01/2026</span></div>
+                                </div>
+
+                                <div class="mt-auto">
+                                    <button onclick="openModal('modal-job-2')" class="w-full py-2.5 rounded-xl border-2 border-ali-red bg-ali-red text-white font-bold hover:bg-white hover:text-ali-red transition-all duration-300">
+                                        Xem Chi Tiết
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:-translate-y-2 hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="text-xl font-bold text-ali-dark mb-1">Account Executive</h3>
+                                <p class="text-ali-red font-semibold text-sm mb-4">Full-time / Hà Nội</p>
+                                
+                                <div class="space-y-2 text-sm text-gray-600 mb-6">
+                                    <div class="flex items-center"><i class="bi bi-briefcase mr-2 text-ali-red"></i> <span>Offline</span></div>
+                                    <div class="flex items-center"><i class="bi bi-people mr-2 text-ali-red"></i> <span>Số lượng: 02</span></div>
+                                    <div class="flex items-center"><i class="bi bi-gender-ambiguous mr-2 text-ali-red"></i> <span>Nữ</span></div>
+                                    <div class="flex items-center"><i class="bi bi-calendar-check mr-2 text-ali-red"></i> <span>Hạn: 20/12/2025</span></div>
+                                </div>
+
+                                <div class="mt-auto">
+                                    <button onclick="openModal('modal-job-3')" class="w-full py-2.5 rounded-xl border-2 border-ali-red bg-ali-red text-white font-bold hover:bg-white hover:text-ali-red transition-all duration-300">
+                                        Xem Chi Tiết
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-center items-center gap-2">
+                    <button class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 bg-gray-100 text-gray-400 cursor-not-allowed"><i class="bi bi-chevron-left"></i></button>
+                    <button class="w-9 h-9 flex items-center justify-center rounded-full bg-ali-red text-ali-gold font-bold border border-ali-red shadow-md">1</button>
+                    <button class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 hover:bg-ali-red hover:text-white transition">2</button>
+                    <button class="w-9 h-9 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 hover:bg-ali-red hover:text-white transition"><i class="bi bi-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <section>
+                <div class="mb-8" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold text-gray-500 border-l-4 border-gray-400 pl-4">Tuyển Dụng Hết Hạn</h2>
+                    <p class="text-gray-500 mt-2 pl-5">Các vị trí đã đóng đơn tuyển dụng.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div class="group" data-aos="fade-up">
+                        <div class="bg-gray-50 rounded-2xl shadow-sm border border-gray-200 overflow-hidden job-card-expired h-full flex flex-col relative opacity-80 hover:opacity-100 transition-opacity">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                                <div class="expired-ribbon">Hết hạn</div>
+                            </div>
+                            <div class="p-5 flex flex-col flex-grow">
+                                <h3 class="text-xl font-bold text-gray-600 mb-1">Internship Designer</h3>
+                                <p class="text-gray-500 font-semibold text-sm mb-4">Part-time / TP.HCM</p>
+                                
+                                <div class="space-y-2 text-sm text-gray-500 mb-6">
+                                    <div class="flex items-center"><i class="bi bi-briefcase mr-2"></i> <span>Offline</span></div>
+                                    <div class="flex items-center"><i class="bi bi-people mr-2"></i> <span>Số lượng: 05</span></div>
+                                    <div class="flex items-center"><i class="bi bi-calendar-check mr-2"></i> <span>Đã hết hạn</span></div>
+                                </div>
+
+                                <div class="mt-auto">
+                                    <button class="w-full py-2.5 rounded-xl border border-gray-300 bg-gray-200 text-gray-500 font-bold cursor-not-allowed">
+                                        Đã Đóng
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+
+    <div id="modal-job-1" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/60 transition-opacity backdrop-blur-sm" onclick="closeModal('modal-job-1')"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-3xl border-t-8 border-ali-red">
+                    
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4 border-b border-gray-100 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold leading-6 text-ali-dark" id="modal-title">SEO Manager</h3>
+                            <p class="text-sm text-ali-red font-semibold mt-1">Full-time | TP.HCM</p>
+                        </div>
+                        <button onclick="closeModal('modal-job-1')" class="text-gray-400 hover:text-ali-red transition">
+                            <i class="bi bi-x-lg text-2xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="px-4 py-6 sm:p-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-lg font-bold text-ali-dark mb-2">Mô tả công việc</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>Hoạch định chiến lược SEO tổng thể cho các dự án của công ty và khách hàng.</li>
+                                    <li>Quản lý và đào tạo đội ngũ SEO Executive, Content Writer.</li>
+                                    <li>Theo dõi, phân tích và tối ưu hóa hiệu quả các chiến dịch SEO (Onpage, Offpage, Technical).</li>
+                                    <li>Nghiên cứu từ khóa, đối thủ cạnh tranh và xu hướng thị trường.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-ali-dark mb-2">Yêu cầu ứng viên</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>Tối thiểu 3 năm kinh nghiệm trong lĩnh vực SEO, 1 năm ở vị trí quản lý.</li>
+                                    <li>Am hiểu sâu về các thuật toán của Google và các công cụ SEO (Ahrefs, SEMrush, GSC, GA4...).</li>
+                                    <li>Có tư duy logic, khả năng phân tích dữ liệu và giải quyết vấn đề tốt.</li>
+                                    <li>Có khả năng lãnh đạo, giao tiếp và làm việc nhóm hiệu quả.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-ali-dark mb-2">Quyền lợi</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>Mức lương cạnh tranh: 25.000.000 - 35.000.000 VNĐ + Thưởng KPI.</li>
+                                    <li>Được hưởng đầy đủ các chế độ BHXH, BHYT theo quy định.</li>
+                                    <li>Môi trường làm việc trẻ trung, năng động, cơ hội thăng tiến cao.</li>
+                                    <li>Tham gia các khóa đào tạo chuyên sâu và teambuilding hàng năm.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-ali-light-red p-4 rounded-xl border border-red-100">
+                                <h4 class="text-lg font-bold text-ali-red mb-2">Cách thức ứng tuyển</h4>
+                                <p class="text-gray-700 mb-1">Gửi CV của bạn về email: <strong>hr@alidigi.vn</strong></p>
+                                <p class="text-gray-700">Tiêu đề: <strong>[SEO Manager] - [Họ và Tên]</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 gap-2">
+                        <a href="mailto:hr@alidigi.vn" class="inline-flex w-full justify-center rounded-xl bg-ali-red px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-ali-dark sm:ml-3 sm:w-auto transition-colors">
+                            Ứng Tuyển Ngay
+                        </a>
+                        <button type="button" class="mt-3 inline-flex w-full justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors" onclick="closeModal('modal-job-1')">
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-job-2" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/60 transition-opacity backdrop-blur-sm" onclick="closeModal('modal-job-2')"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-3xl border-t-8 border-ali-red">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4 border-b border-gray-100 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold leading-6 text-ali-dark">Content Creator</h3>
+                            <p class="text-sm text-ali-red font-semibold mt-1">Full-time | Remote</p>
+                        </div>
+                        <button onclick="closeModal('modal-job-2')" class="text-gray-400 hover:text-ali-red transition"><i class="bi bi-x-lg text-2xl"></i></button>
+                    </div>
+                    <div class="px-4 py-6 sm:p-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-lg font-bold text-ali-dark mb-2">Mô tả công việc</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>Sáng tạo nội dung cho các kênh Social Media (Facebook, Tiktok, Youtube).</li>
+                                    <li>Viết bài chuẩn SEO cho Website.</li>
+                                    <li>Lên kịch bản Video ngắn.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-ali-light-red p-4 rounded-xl border border-red-100">
+                                <h4 class="text-lg font-bold text-ali-red mb-2">Cách thức ứng tuyển</h4>
+                                <p class="text-gray-700 mb-1">Gửi CV & Portfolio về email: <strong>hr@alidigi.vn</strong></p>
+                                <p class="text-gray-700">Tiêu đề: <strong>[Content Creator] - [Họ và Tên]</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 gap-2">
+                        <a href="mailto:hr@alidigi.vn" class="inline-flex w-full justify-center rounded-xl bg-ali-red px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-ali-dark sm:ml-3 sm:w-auto transition-colors">Ứng Tuyển Ngay</a>
+                        <button type="button" class="mt-3 inline-flex w-full justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors" onclick="closeModal('modal-job-2')">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="modal-job-3" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/60 transition-opacity backdrop-blur-sm" onclick="closeModal('modal-job-3')"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-3xl border-t-8 border-ali-red">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4 border-b border-gray-100 flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold leading-6 text-ali-dark">Account Executive</h3>
+                            <p class="text-sm text-ali-red font-semibold mt-1">Full-time | Hà Nội</p>
+                        </div>
+                        <button onclick="closeModal('modal-job-3')" class="text-gray-400 hover:text-ali-red transition"><i class="bi bi-x-lg text-2xl"></i></button>
+                    </div>
+                    <div class="px-4 py-6 sm:p-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-lg font-bold text-ali-dark mb-2">Mô tả công việc</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>Gặp gỡ, tư vấn giải pháp Digital Marketing cho khách hàng.</li>
+                                    <li>Làm cầu nối giữa khách hàng và team triển khai (Internal Team).</li>
+                                    <li>Chăm sóc khách hàng, duy trì mối quan hệ lâu dài.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-ali-light-red p-4 rounded-xl border border-red-100">
+                                <h4 class="text-lg font-bold text-ali-red mb-2">Cách thức ứng tuyển</h4>
+                                <p class="text-gray-700 mb-1">Gửi CV về email: <strong>hr@alidigi.vn</strong></p>
+                                <p class="text-gray-700">Tiêu đề: <strong>[Account] - [Họ và Tên]</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 gap-2">
+                        <a href="mailto:hr@alidigi.vn" class="inline-flex w-full justify-center rounded-xl bg-ali-red px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-ali-dark sm:ml-3 sm:w-auto transition-colors">Ứng Tuyển Ngay</a>
+                        <button type="button" class="mt-3 inline-flex w-full justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors" onclick="closeModal('modal-job-3')">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 100,
+        });
+
+        // Modal Logic
+        function openModal(modalID) {
+            const modal = document.getElementById(modalID);
+            if (modal) {
+                modal.classList.remove('hidden');
+                // Thêm class để trigger animation nếu cần, hoặc đơn giản là remove hidden
+            }
+            document.body.style.overflow = 'hidden'; // Chặn scroll body
+        }
+
+        function closeModal(modalID) {
+            const modal = document.getElementById(modalID);
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+            document.body.style.overflow = 'auto'; // Cho phép scroll body lại
+        }
+
+        // Đóng modal khi nhấn ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modals = document.querySelectorAll('.fixed.inset-0.z-50:not(.hidden)');
+                modals.forEach(modal => {
+                    closeModal(modal.id);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

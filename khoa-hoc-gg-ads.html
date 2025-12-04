@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khóa học Google Ads Thực Chiến - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-yellow': '#ffd700',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* Modal Animation */
+        .modal-active { display: flex !important; animation: fadeIn 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Custom Scrollbar hide */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-white w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full overflow-hidden">
+
+        <section class="relative py-16 bg-gradient-to-br from-[#fef2f2] to-white">
+            <div class="container mx-auto px-4 xl:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7" data-aos="fade-right">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                            Khóa học <span class="text-ali-red">Google Ads</span> Thực Chiến
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Thành thạo kỹ năng chạy quảng cáo Google từ A-Z. Tối ưu điểm chất lượng, giảm giá thầu CPC và bùng nổ doanh số bán hàng ngay lập tức.
+                        </p>
+                        
+                        <div class="flex flex-wrap items-center gap-6 mb-8 text-gray-600">
+                            <div class="flex items-center">
+                                <i class="bi bi-star-fill text-ali-red mr-2 text-xl"></i>
+                                <div class="font-medium text-sm">
+                                    <span class="text-gray-900 font-bold text-base">4.8/5</span> 
+                                    Đánh giá
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="bi bi-people-fill text-ali-red mr-2 text-xl"></i>
+                                <div class="font-medium text-sm">
+                                    <span class="text-gray-900 font-bold text-base">1.800+</span> 
+                                    Học viên
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="bi bi-clock-fill text-ali-red mr-2 text-xl"></i>
+                                <div class="font-medium text-sm">
+                                    <span class="text-gray-900 font-bold text-base">6 tuần</span> 
+                                    Thời lượng
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openModal('enrollModal')" class="inline-block px-10 py-4 bg-ali-red text-ali-yellow border border-ali-red font-bold rounded-lg hover:bg-ali-yellow hover:text-ali-red hover:border-ali-yellow transition-all duration-300 shadow-lg shadow-ali-red/30 uppercase tracking-wide">
+                            Đăng Ký Khóa Học
+                        </button>
+                    </div>
+                    
+                    <div class="lg:col-span-5" data-aos="fade-left">
+                        <div class="relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-ali-red rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                            <img src="https://alidigi.vn/wp-content/uploads/2025/09/khoa-hoc-google-ads-ali-digital.png" alt="Khóa học Google Ads" class="relative w-full rounded-2xl shadow-2xl transform transition duration-500 hover:scale-[1.01] object-cover h-[400px]">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-7" data-aos="fade-up">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Bạn Sẽ Học Được Gì?</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-600 text-sm leading-relaxed">Tư duy chiến lược chạy quảng cáo Google Ads hiệu quả, tối ưu chi phí.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-600 text-sm leading-relaxed">Thành thạo các loại hình quảng cáo: Tìm kiếm (Search), Hiển thị (GDN), Video (Youtube).</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-600 text-sm leading-relaxed">Kỹ thuật nghiên cứu từ khóa và phân tích đối thủ cạnh tranh.</span>
+                                </li>
+                            </ul>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-600 text-sm leading-relaxed">Tối ưu điểm chất lượng (Quality Score) để giảm giá thầu CPC.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-600 text-sm leading-relaxed">Chiến lược Remarketing (Tiếp thị lại) bám đuổi khách hàng tiềm năng.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-600 text-sm leading-relaxed">Đọc hiểu báo cáo, phân tích số liệu và tối ưu chuyển đổi (Conversion).</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5" data-aos="fade-up" data-aos-delay="150">
+                        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 h-full">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6 border-b pb-4">Khóa Học Này Bao Gồm</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="bi bi-gift-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-700 text-sm">30+ Video bài giảng 4K chi tiết từng bước.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-gift-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-700 text-sm">Tặng Voucher Google Ads trị giá 5.600.000đ cho tài khoản mới.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-gift-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-700 text-sm">Bộ từ điển phủ định mẫu giúp tiết kiệm ngân sách.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-gift-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-700 text-sm">Hỗ trợ setup chiến dịch đầu tiên 1-1 qua Ultraview/Teamviewer.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-gift-fill text-ali-red mr-3 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-700 text-sm">Tham gia nhóm Zalo kín hỗ trợ trọn đời.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nội Dung Khóa Học</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Lộ trình học bài bản từ cơ bản đến nâng cao.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-3" data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-1-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Tổng quan về Google Ads & Thiết lập tài khoản MCC</span>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-2-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Nghiên cứu từ khóa & Lập kế hoạch ngân sách</span>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-3-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Cài đặt chiến dịch Mạng Tìm Kiếm (Search Ads) chuẩn</span>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-4-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Viết mẫu quảng cáo hấp dẫn & Tối ưu tiện ích mở rộng</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3" data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-5-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Chiến dịch Mạng Hiển Thị (GDN) & Youtube Ads</span>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-6-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Kỹ thuật đấu thầu nâng cao & Tối ưu điểm chất lượng</span>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-7-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Cài đặt chuyển đổi (Conversion Tracking) & Google Tag Manager</span>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-ali-red/20 hover:bg-red-50 transition-all duration-300">
+                            <i class="bi bi-8-circle-fill text-ali-red text-2xl mr-4"></i>
+                            <span class="font-medium text-gray-900 text-sm md:text-base">Remarketing & Chống Click ảo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Khóa Học Này Dành Cho Ai?</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Phù hợp với nhiều đối tượng muốn làm chủ công cụ quảng cáo số 1 thế giới.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-6 rounded-2xl flex items-start h-full border border-gray-100 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-ali-light-red rounded-xl mr-6 text-ali-red">
+                            <i class="bi bi-shop text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Chủ Doanh Nghiệp & Shop Online</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Muốn tự chạy quảng cáo để kiểm soát ngân sách hoặc hiểu rõ để quản lý nhân viên/thuê ngoài hiệu quả.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl flex items-start h-full border border-gray-100 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-ali-light-red rounded-xl mr-6 text-ali-red">
+                            <i class="bi bi-briefcase-fill text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Nhân Viên Marketing</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Muốn nâng cao kỹ năng Performance Marketing, tăng cơ hội thăng tiến và thu nhập.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl flex items-start h-full border border-gray-100 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-ali-light-red rounded-xl mr-6 text-ali-red">
+                            <i class="bi bi-currency-dollar text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Người Làm MMO & Affiliate</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Cần công cụ mạnh mẽ để kéo traffic chất lượng và tăng tỷ lệ chuyển đổi cho các chiến dịch.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl flex items-start h-full border border-gray-100 hover:shadow-md transition-shadow" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex-shrink-0 w-16 h-16 flex items-center justify-center bg-ali-light-red rounded-xl mr-6 text-ali-red">
+                            <i class="bi bi-mortarboard-fill text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Sinh Viên & Người Mới Bắt Đầu</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Muốn trang bị nghề tay trái hoặc bắt đầu sự nghiệp trong lĩnh vực Digital Marketing đầy tiềm năng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-16 bg-gray-50" id="instructor-section">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Đội Ngũ Giảng Viên</h2>
+                    <p class="text-lg text-gray-600">Học hỏi từ các chuyên gia đầu ngành với nhiều năm kinh nghiệm thực chiến.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up">
+                    
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="David Lê">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">David Lê</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Google Ads Expert</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">Quản lý ngân sách quảng cáo >500k$/tháng cho các tập đoàn lớn, chuyên gia tối ưu chuyển đổi.</p>
+                    </div>
+
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="Emily Phạm">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">Emily Phạm</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Performance Manager</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">5 năm kinh nghiệm chạy quảng cáo GDN và Youtube Ads, chuyên gia về Analytics.</p>
+                    </div>
+
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="Alex Nguyễn">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">Alex Nguyễn</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Technical Lead</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">Chuyên gia về Google Tag Manager và cài đặt theo dõi chuyển đổi nâng cao.</p>
+                    </div>
+
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="Sarah Trần">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">Sarah Trần</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Content Strategy</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">Chuyên gia tối ưu nội dung trang đích (Landing Page) để tăng tỷ lệ chốt đơn.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Học Viên Nói Gì Về Khóa Học?</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 h-full flex flex-col hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="Hoàng Văn Nam" class="w-12 h-12 rounded-full mr-4 object-cover border border-gray-200">
+                            <div>
+                                <h6 class="font-bold text-gray-900 text-base">Hoàng Văn Nam</h6>
+                                <p class="text-xs text-ali-red">Kinh doanh nội thất</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic leading-relaxed flex-grow">"Trước đây mình tự chạy ads toàn lỗ, CPC cao ngất ngưởng. Sau khóa học mình đã biết cách tối ưu điểm chất lượng, giá thầu giảm 40% mà đơn hàng lại tăng đều."</p>
+                        <div class="flex mt-4 text-ali-yellow text-xs">
+                            <i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 h-full flex flex-col hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="150">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Phạm Thu Hà" class="w-12 h-12 rounded-full mr-4 object-cover border border-gray-200">
+                            <div>
+                                <h6 class="font-bold text-gray-900 text-base">Phạm Thu Hà</h6>
+                                <p class="text-xs text-ali-red">Freelancer Marketing</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic leading-relaxed flex-grow">"Khóa học rất chi tiết, giảng viên support nhiệt tình. Phần tư duy chiến lược và Remarketing giúp mình nhận được nhiều job ngon từ khách hàng."</p>
+                        <div class="flex mt-4 text-ali-yellow text-xs">
+                            <i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 h-full flex flex-col hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="Lê Tuấn Anh" class="w-12 h-12 rounded-full mr-4 object-cover border border-gray-200">
+                            <div>
+                                <h6 class="font-bold text-gray-900 text-base">Lê Tuấn Anh</h6>
+                                <p class="text-xs text-ali-red">Start-up Công nghệ</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm italic leading-relaxed flex-grow">"Khóa học thực chiến, không lý thuyết suông. Mình áp dụng ngay vào dự án công ty và thấy hiệu quả rõ rệt sau 2 tuần. Cảm ơn Ali Digital!"</p>
+                        <div class="flex mt-4 text-ali-yellow text-xs">
+                            <i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-fill mr-1"></i><i class="bi bi-star-half"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Câu Hỏi Thường Gặp</h2>
+                    <p class="text-lg text-gray-600">Giải đáp thắc mắc về khóa học Google Ads.</p>
+                </div>
+                <div class="max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    <div class="space-y-4">
+                        <details class="group bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden open:shadow-md transition-all duration-300">
+                            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-gray-900 font-semibold select-none">
+                                <span>Người mới bắt đầu có học được Google Ads không?</span>
+                                <span class="text-ali-red text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+                            </summary>
+                            <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm text-justify">
+                                Hoàn toàn được. Khóa học được thiết kế từ cơ bản đến nâng cao, giải thích chi tiết các thuật ngữ và hướng dẫn từng bước click chuột, rất dễ hiểu cho người mới.
+                            </div>
+                        </details>
+                        <details class="group bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden open:shadow-md transition-all duration-300">
+                            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-gray-900 font-semibold select-none">
+                                <span>Cần bao nhiêu ngân sách để thực hành chạy quảng cáo?</span>
+                                <span class="text-ali-red text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+                            </summary>
+                            <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm text-justify">
+                                Bạn có thể bắt đầu với ngân sách rất nhỏ (khoảng 100k - 200k/ngày) để làm quen. Google Ads cho phép bạn kiểm soát hoàn toàn ngân sách chi tiêu.
+                            </div>
+                        </details>
+                        <details class="group bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden open:shadow-md transition-all duration-300">
+                            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-gray-900 font-semibold select-none">
+                                <span>Tài khoản quảng cáo của tôi hay bị khóa, khóa học có giúp khắc phục không?</span>
+                                <span class="text-ali-red text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+                            </summary>
+                            <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm text-justify">
+                                Có. Khóa học có module chuyên sâu về chính sách Google, cách nuôi tài khoản, kháng nghị tài khoản bị tạm ngưng và phòng tránh các lỗi vi phạm phổ biến.
+                            </div>
+                        </details>
+                        <details class="group bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden open:shadow-md transition-all duration-300">
+                            <summary class="flex justify-between items-center p-5 cursor-pointer list-none text-gray-900 font-semibold select-none">
+                                <span>Học xong có được cấp chứng chỉ không?</span>
+                                <span class="text-ali-red text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+                            </summary>
+                            <div class="px-5 pb-5 text-gray-600 leading-relaxed text-sm text-justify">
+                                Có. Sau khi hoàn thành khóa học và bài kiểm tra cuối khóa, bạn sẽ nhận được chứng chỉ hoàn thành khóa học Google Ads chuyên nghiệp từ Ali Digital.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 100,
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BM50 Kháng 902 - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-gold': '#ffd700',
+                        'ali-gray': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* Custom Input Number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-ali-gray w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full py-8">
+        <div class="container mx-auto px-4 max-w-7xl">
+            
+            <nav class="text-sm mb-6 text-gray-500" data-aos="fade-right">
+                <a href="/" class="hover:text-ali-red transition">Trang chủ</a> 
+                <span class="mx-2">/</span> 
+                <a href="/tai-nguyen" class="hover:text-ali-red transition">Tài nguyên Facebook</a>
+                <span class="mx-2">/</span>
+                <span class="text-ali-dark font-bold">BM50 Kháng 902</span>
+            </nav>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8 mb-12" data-aos="fade-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+                    
+                    <div class="relative group overflow-hidden rounded-2xl border border-gray-200">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop" 
+                             alt="BM50 Kháng 902" 
+                             class="w-full h-auto object-cover aspect-square transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 bg-ali-red text-white text-sm font-bold px-3 py-1 rounded-lg shadow-md">-20%</span>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-ali-dark mb-4 leading-tight">
+                            BM50 Kháng 902 - Bao Tụt Limit - Full Quyền
+                        </h1>
+
+                        <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-6">
+                            <span class="text-3xl font-bold text-ali-red">200.000 VNĐ</span>
+                            <span class="text-xl text-gray-400 line-through">250.000 VNĐ</span>
+                        </div>
+
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Business Manager loại 50$, đã xác minh danh tính 902 live ads. Phù hợp chạy sạch, bao tụt limit, bảo hành 1 đổi 1 trong 24h. Tài khoản Trust cao, thích hợp cho việc lên Camp chuyển đổi.
+                        </p>
+
+                        <div class="space-y-3 mb-8 text-sm">
+                            <div class="flex items-center">
+                                <span class="w-24 text-gray-500 font-medium">Tình trạng:</span>
+                                <span class="bg-green-100 text-green-700 px-2.5 py-1 rounded-md text-xs font-bold">Còn hàng</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-24 text-gray-500 font-medium">Loại:</span>
+                                <span class="bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md text-xs font-bold">Tài khoản QC</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-24 text-gray-500 font-medium">Danh mục:</span>
+                                <a href="#" class="text-ali-red hover:underline font-medium">Facebook Ads</a>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                            <div class="flex items-center border-2 border-gray-200 rounded-xl w-fit bg-gray-50">
+                                <button class="px-4 py-2 text-gray-600 hover:text-ali-red transition font-bold text-lg" onclick="updateQty(-1)">-</button>
+                                <input type="number" id="qty" value="1" class="w-12 text-center border-none outline-none text-ali-dark font-bold bg-transparent focus:ring-0">
+                                <button class="px-4 py-2 text-gray-600 hover:text-ali-red transition font-bold text-lg" onclick="updateQty(1)">+</button>
+                            </div>
+
+                            <button onclick="addToCart()" class="flex-1 bg-ali-red text-white font-bold py-3 px-8 rounded-xl border-2 border-ali-red hover:bg-white hover:text-ali-red transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                                <i class="fa-solid fa-cart-shopping"></i> Thêm vào giỏ
+                            </button>
+                        </div>
+
+                        <div class="mt-8 flex items-center gap-3 text-sm text-gray-500">
+                            <span>Chia sẻ:</span>
+                            <div class="flex gap-2">
+                                <a href="#" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-sky-500 hover:text-white transition-all"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-green-500 hover:text-white transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16" data-aos="fade-up" data-aos-delay="100">
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="-mb-px flex gap-8" aria-label="Tabs">
+                        <button class="border-b-2 border-ali-red text-ali-red font-bold py-4 px-1 text-lg">
+                            Mô tả chi tiết
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-ali-dark hover:border-gray-300 font-medium py-4 px-1 text-lg transition">
+                            Thông tin bổ sung
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-ali-dark hover:border-gray-300 font-medium py-4 px-1 text-lg transition">
+                            Đánh giá (0)
+                        </button>
+                    </nav>
+                </div>
+                
+                <div class="prose max-w-none text-gray-600 leading-relaxed">
+                    <p class="mb-4">BM50 Kháng 902 là loại tài khoản Business Manager chất lượng cao, giúp các nhà quảng cáo vượt qua các đợt bão của Facebook. Tài khoản đã được xác minh danh tính (902), đảm bảo độ trust cao khi lên camp.</p>
+                    <p class="mb-2"><strong class="text-ali-dark">Quyền lợi khi mua hàng:</strong></p>
+                    <ul class="list-disc pl-5 mb-4 space-y-1">
+                        <li>Bảo hành đăng nhập lần đầu.</li>
+                        <li>Bao tụt limit trong 24h.</li>
+                        <li>Hỗ trợ hướng dẫn sử dụng cơ bản.</li>
+                        <li>Support 1-1 qua Ultraview nếu gặp lỗi kỹ thuật.</li>
+                    </ul>
+                    <p>Sản phẩm được cung cấp bởi Ali Digital - Đơn vị cung cấp tài nguyên Ads uy tín hàng đầu.</p>
+                </div>
+            </div>
+
+            <div class="mb-12" data-aos="fade-up" data-aos-delay="200">
+                <h2 class="text-2xl font-bold text-ali-dark mb-8 uppercase border-l-4 border-ali-red pl-4">Sản phẩm liên quan</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="group flex flex-col h-full bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                        <a href="#" class="relative block overflow-hidden h-48 sm:h-52">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600&auto=format&fit=crop" alt="BM50 Kháng 902" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-2 right-2 bg-ali-red text-white text-xs font-bold px-2 py-1 rounded">-20%</span>
+                        </a>
+                        <div class="p-5 flex flex-col flex-grow gap-2">
+                            <h3 class="text-lg font-bold text-ali-dark leading-snug h-[3.2rem] overflow-hidden">
+                                <a href="#" class="hover:text-ali-red transition-colors line-clamp-2">BM50 Kháng 902 - Bao Tụt Limit - Full Quyền</a>
+                            </h3>
+                            <p class="text-gray-500 text-sm line-clamp-3 h-[4.5rem] overflow-hidden">
+                                Business Manager loại 50$, đã xác minh danh tính 902 live ads. Phù hợp chạy sạch.
+                            </p>
+                            <div class="mt-auto pt-3 border-t border-gray-100">
+                                <div class="flex items-baseline mb-3">
+                                    <span class="text-gray-400 line-through text-xs mr-2">250.000đ</span>
+                                    <span class="text-ali-red text-lg font-bold">200.000đ</span>
+                                </div>
+                                <a href="#" class="block w-full py-2.5 text-center rounded-lg font-bold transition-all duration-300 bg-white text-ali-red border-2 border-ali-red hover:bg-ali-red hover:text-white">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group flex flex-col h-full bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                        <a href="#" class="relative block overflow-hidden h-48 sm:h-52">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600&auto=format&fit=crop" alt="Via Việt Cổ" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        <div class="p-5 flex flex-col flex-grow gap-2">
+                            <h3 class="text-lg font-bold text-ali-dark leading-snug h-[3.2rem] overflow-hidden">
+                                <a href="#" class="hover:text-ali-red transition-colors line-clamp-2">Via Việt Cổ 2018 - Đã XMDT - Bao Back</a>
+                            </h3>
+                            <p class="text-gray-500 text-sm line-clamp-3 h-[4.5rem] overflow-hidden">
+                                Via Việt cổ siêu trâu, đã xác minh danh tính, bao back, bao checkpoint 72h.
+                            </p>
+                            <div class="mt-auto pt-3 border-t border-gray-100">
+                                <div class="flex items-baseline mb-3">
+                                    <span class="text-ali-red text-lg font-bold">150.000đ</span>
+                                </div>
+                                <a href="#" class="block w-full py-2.5 text-center rounded-lg font-bold transition-all duration-300 bg-white text-ali-red border-2 border-ali-red hover:bg-ali-red hover:text-white">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group flex flex-col h-full bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                        <a href="#" class="relative block overflow-hidden h-48 sm:h-52">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600&auto=format&fit=crop" alt="Clone Ngoại" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-2 right-2 bg-ali-red text-white text-xs font-bold px-2 py-1 rounded">-10%</span>
+                        </a>
+                        <div class="p-5 flex flex-col flex-grow gap-2">
+                            <h3 class="text-lg font-bold text-ali-dark leading-snug h-[3.2rem] overflow-hidden">
+                                <a href="#" class="hover:text-ali-red transition-colors line-clamp-2">Clone US Nuôi Sẵn - Full Bạn Bè</a>
+                            </h3>
+                            <p class="text-gray-500 text-sm line-clamp-3 h-[4.5rem] overflow-hidden">
+                                Clone US đã nuôi trên 3 tháng, có tương tác, phù hợp spam comment.
+                            </p>
+                            <div class="mt-auto pt-3 border-t border-gray-100">
+                                <div class="flex items-baseline mb-3">
+                                    <span class="text-gray-400 line-through text-xs mr-2">10.000đ</span>
+                                    <span class="text-ali-red text-lg font-bold">9.000đ</span>
+                                </div>
+                                <a href="#" class="block w-full py-2.5 text-center rounded-lg font-bold transition-all duration-300 bg-white text-ali-red border-2 border-ali-red hover:bg-ali-red hover:text-white">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group flex flex-col h-full bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                        <a href="#" class="relative block overflow-hidden h-48 sm:h-52">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600&auto=format&fit=crop" alt="Page Kháng" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        </a>
+                        <div class="p-5 flex flex-col flex-grow gap-2">
+                            <h3 class="text-lg font-bold text-ali-dark leading-snug h-[3.2rem] overflow-hidden">
+                                <a href="#" class="hover:text-ali-red transition-colors line-clamp-2">Page Kháng Nghị - Bao Đổi Tên</a>
+                            </h3>
+                            <p class="text-gray-500 text-sm line-clamp-3 h-[4.5rem] overflow-hidden">
+                                Fanpage cổ đã kháng nghị về, bao đổi tên, bao đăng bài không bị quét.
+                            </p>
+                            <div class="mt-auto pt-3 border-t border-gray-100">
+                                <div class="flex items-baseline mb-3">
+                                    <span class="text-ali-red text-lg font-bold">300.000đ</span>
+                                </div>
+                                <a href="#" class="block w-full py-2.5 text-center rounded-lg font-bold transition-all duration-300 bg-white text-ali-red border-2 border-ali-red hover:bg-ali-red hover:text-white">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        // Quantity Logic
+        function updateQty(change) {
+            const qtyInput = document.getElementById('qty');
+            let currentQty = parseInt(qtyInput.value);
+            let newQty = currentQty + change;
+            if (newQty < 1) newQty = 1;
+            qtyInput.value = newQty;
+        }
+    </script>
+
+</body>
+</html>

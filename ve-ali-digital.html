@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về Chúng Tôi - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-gold': '#ffd700',
+                        'ali-gray': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        /* Ẩn thanh cuộn cho slider ngang */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom Styles cho Sơ Đồ Tổ Chức (Org Chart) - Khó tái tạo 100% chỉ bằng utility class */
+        .tree ul {
+            padding-top: 20px; position: relative;
+            transition: all 0.5s;
+            display: flex; justify-content: center;
+        }
+        .tree li {
+            float: left; text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+        /* Connecting lines */
+        .tree li::before, .tree li::after {
+            content: ''; position: absolute; top: 0; right: 50%;
+            border-top: 2px solid #d40511;
+            width: 50%; height: 20px;
+        }
+        .tree li::after {
+            right: auto; left: 50%;
+            border-left: 2px solid #d40511;
+        }
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+        .tree li:only-child { padding-top: 0; }
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+        .tree li:last-child::before {
+            border-right: 2px solid #d40511;
+            border-radius: 0 5px 0 0;
+        }
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+        .tree ul ul::before {
+            content: ''; position: absolute; top: 0; left: 50%;
+            border-left: 2px solid #d40511;
+            width: 0; height: 20px;
+        }
+        
+        /* Background cho Org Chart Section */
+        #org-chart {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-white w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full overflow-hidden">
+
+        <section class="py-16 bg-gradient-to-br from-[#fef5f5] to-white">
+            <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+                <h1 class="text-4xl md:text-5xl font-bold text-ali-dark mb-4">
+                    Giới Thiệu Về <span class="text-ali-red">Ali Digital</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Chúng tôi là đội ngũ đam mê gồm các chuyên gia marketing số, nhà phát triển và chiến lược gia, tận tâm giúp các doanh nghiệp phát triển trong thời đại số.
+                </p>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-12 bg-white">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300" data-aos="fade-up" data-aos-delay="0">
+                        <i class="bi bi-calendar-check text-4xl text-ali-red mb-3 block"></i>
+                        <div class="text-3xl md:text-4xl font-extrabold text-ali-dark mb-1">5+</div>
+                        <p class="text-gray-500 font-medium">Năm Kinh Nghiệm</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                        <i class="bi bi-emoji-smile text-4xl text-ali-red mb-3 block"></i>
+                        <div class="text-3xl md:text-4xl font-extrabold text-ali-dark mb-1">500+</div>
+                        <p class="text-gray-500 font-medium">Khách Hàng Hài Lòng</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                        <i class="bi bi-kanban text-4xl text-ali-red mb-3 block"></i>
+                        <div class="text-3xl md:text-4xl font-extrabold text-ali-dark mb-1">1000+</div>
+                        <p class="text-gray-500 font-medium">Dự Án Hoàn Thành</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                        <i class="bi bi-people text-4xl text-ali-red mb-3 block"></i>
+                        <div class="text-3xl md:text-4xl font-extrabold text-ali-dark mb-1">70+</div>
+                        <p class="text-gray-500 font-medium">Nhân Sự Tài Năng</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-ali-gray">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-3xl md:text-4xl font-bold text-ali-dark mb-6">Câu Chuyện Của Chúng Tôi</h2>
+                        <div class="space-y-4 text-gray-600 text-lg leading-relaxed text-justify">
+                            <p>Được thành lập vào năm 2019, <strong>Ali Digital</strong> khởi đầu là một studio thiết kế web nhỏ với tầm nhìn lớn: dân chủ hóa marketing số và giúp các doanh nghiệp ở mọi quy mô tiếp cận được với nó.</p>
+                            <p>Từ một cá nhân khởi nghiệp, chúng tôi đã phát triển thành một công ty cung cấp dịch vụ số toàn diện. Nhà sáng lập của chúng tôi, anh <strong>Thiên Phước</strong>, sớm nhận ra rằng bối cảnh số đang phát triển nhanh chóng, khiến nhiều doanh nghiệp bị bỏ lại phía sau. Anh đã xây dựng Ali Digital để thu hẹp khoảng cách này bằng cách cung cấp cả dịch vụ chất lượng và đào tạo chuyên sâu.</p>
+                        </div>
+                    </div>
+                    <div class="relative" data-aos="fade-left">
+                        <img src="https://alidigi.vn/wp-content/uploads/2025/10/banner-ali-digital.jpg" alt="Đội ngũ Ali Digital" class="w-full rounded-3xl shadow-xl">
+                        <div class="absolute bottom-4 right-4 md:bottom-8 md:-right-8 bg-white p-4 rounded-2xl shadow-lg flex items-center gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="w-16 h-16 bg-ali-light-red rounded-xl flex items-center justify-center text-ali-red">
+                                <i class="bi bi-award text-3xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-ali-dark mb-0">2019</p>
+                                <p class="text-gray-500 text-sm">Năm thành lập</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="flex items-start" data-aos="fade-up">
+                        <div class="w-16 h-16 bg-ali-light-red rounded-2xl flex items-center justify-center text-ali-red text-3xl mr-6 flex-shrink-0 transition-transform hover:rotate-6">
+                            <i class="bi bi-crosshair"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-ali-dark mb-3">Sứ Mệnh</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Trao quyền cho các doanh nghiệp Việt Nam và quốc tế với các giải pháp marketing số tiên tiến và chương trình đào tạo thực chiến toàn diện.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start" data-aos="fade-up" data-aos-delay="150">
+                        <div class="w-16 h-16 bg-ali-light-red rounded-2xl flex items-center justify-center text-ali-red text-3xl mr-6 flex-shrink-0 transition-transform hover:rotate-6">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-ali-dark mb-3">Tầm Nhìn</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Trở thành công ty dẫn đầu về giáo dục và dịch vụ marketing số, được công nhận nhờ sự đổi mới sáng tạo, hiệu quả thực tế và sự chính trực.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50" id="instructor-section">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-ali-dark mb-4">Đội Ngũ Giảng Viên</h2>
+                    <p class="text-lg text-gray-600">Học hỏi từ các chuyên gia đầu ngành với nhiều năm kinh nghiệm thực chiến.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-aos="fade-up">
+                    
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="Alex Nguyễn">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">Alex Nguyễn</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Senior SEO Manager</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">10+ năm kinh nghiệm SEO cho các tập đoàn đa quốc gia, chuyên gia về Technical SEO.</p>
+                    </div>
+
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="Sarah Trần">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">Sarah Trần</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Content Strategy Lead</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">Tác giả của hàng trăm bài viết viral, chuyên gia xây dựng chiến lược nội dung bền vững.</p>
+                    </div>
+
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="David Lê">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">David Lê</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">Google Ads Expert</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">Quản lý ngân sách quảng cáo >500k$/tháng, tối ưu chuyển đổi đa kênh hiệu quả.</p>
+                    </div>
+
+                    <div class="bg-white h-full rounded-2xl shadow-sm border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-ali-light-red" alt="Emily Phạm">
+                        <h5 class="text-xl font-bold text-gray-900 mb-1">Emily Phạm</h5>
+                        <p class="text-ali-red font-semibold text-xs uppercase tracking-wider mb-3">E-commerce Specialist</p>
+                        <p class="text-gray-600 text-sm line-clamp-3">Chuyên gia tư vấn giải pháp thương mại điện tử và tối ưu trải nghiệm người dùng (UX/UI).</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="values" class="py-16 bg-ali-gray">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-ali-dark mb-4">Văn Hóa & Giá Trị Cốt Lõi</h2>
+                    <p class="text-lg text-gray-600">Nguyên tắc kim chỉ nam cho mọi hành động của chúng tôi.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex items-start" data-aos="fade-up" data-aos-delay="0">
+                        <div class="w-14 h-14 bg-ali-light-red rounded-xl flex items-center justify-center text-ali-red text-2xl mr-6 flex-shrink-0">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-ali-dark mb-2">Tận Tâm</h3>
+                            <p class="text-gray-600">Chúng tôi đặt khách hàng làm trung tâm, phục vụ với tất cả nhiệt huyết và trách nhiệm.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex items-start" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-14 h-14 bg-ali-light-red rounded-xl flex items-center justify-center text-ali-red text-2xl mr-6 flex-shrink-0">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-ali-dark mb-2">Sáng Tạo</h3>
+                            <p class="text-gray-600">Không ngừng đổi mới, tìm kiếm giải pháp đột phá để mang lại hiệu quả tốt nhất.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex items-start" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-14 h-14 bg-ali-light-red rounded-xl flex items-center justify-center text-ali-red text-2xl mr-6 flex-shrink-0">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-ali-dark mb-2">Uy Tín</h3>
+                            <p class="text-gray-600">Luôn giữ lời hứa, minh bạch trong mọi hoạt động và cam kết chất lượng.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex items-start" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-14 h-14 bg-ali-light-red rounded-xl flex items-center justify-center text-ali-red text-2xl mr-6 flex-shrink-0">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-ali-dark mb-2">Đồng Đội</h3>
+                            <p class="text-gray-600">Đoàn kết, hỗ trợ lẫn nhau cùng phát triển, tạo nên sức mạnh tập thể vững mạnh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-16 bg-white">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-ali-dark mb-4">Khoảnh Khắc Ali Digital</h2>
+                    <p class="text-lg text-gray-600">Hành trình làm việc và gắn kết của đội ngũ.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px] md:auto-rows-[250px]">
+                    <div class="col-span-2 row-span-2 overflow-hidden rounded-2xl shadow-sm group" data-aos="zoom-in" data-aos-delay="0">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Team working">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-sm group" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Meeting">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-sm group" data-aos="zoom-in" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Brainstorming">
+                    </div>
+                    <div class="col-span-2 overflow-hidden rounded-2xl shadow-sm group" data-aos="zoom-in" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Team happy">
+                    </div>
+                    <div class="col-span-2 row-span-2 overflow-hidden rounded-2xl shadow-sm group" data-aos="zoom-in" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Office life">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-gradient-to-r from-[#d40511] to-[#a0040d] text-center">
+            <div class="container mx-auto px-4" data-aos="zoom-in">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Sẵn Sàng Chuyển Đổi Doanh Nghiệp?</h2>
+                    <p class="text-lg md:text-xl mb-10 text-white/90">
+                        Hãy để Ali Digital đồng hành cùng bạn trên con đường chinh phục thành công trong kỷ nguyên số.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="/lien-he" class="px-8 py-3 bg-ali-gold text-ali-red font-bold rounded-full hover:bg-white transition-all duration-300 shadow-lg">
+                            Nhận Tư Vấn Miễn Phí
+                        </a>
+                        <a href="/tuyen-dung" class="px-8 py-3 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-ali-red transition-all duration-300">
+                            Gia Nhập Đội Ngũ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 120,
+        });
+    </script>
+
+</body>
+</html>

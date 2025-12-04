@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức & Sự Kiện - Ali Digital</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ali-red': '#d40511',
+                        'ali-dark': '#00172e',
+                        'ali-light-red': '#fcede8',
+                        'ali-gold': '#ffd700',
+                        'ali-gray': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-white w-full overflow-x-hidden flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full overflow-hidden">
+
+        <section class="py-16 bg-gradient-to-br from-[#fef5f5] to-white">
+            <div class="container mx-auto px-4 text-center" data-aos="fade-up">
+                <h1 class="text-4xl md:text-5xl font-bold text-ali-dark mb-4">
+                    Kiến Thức <span class="text-ali-red">Marketing</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Cập nhật xu hướng, chiến lược và bí quyết thực chiến để bứt phá doanh số trong kỷ nguyên số.
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-sm">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    
+                    <div class="relative w-full md:w-1/3" data-aos="fade-right">
+                        <i class="bi bi-search absolute top-1/2 left-4 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="searchInput" 
+                               class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-ali-gray focus:bg-white focus:border-ali-red focus:ring-1 focus:ring-ali-red outline-none transition-all" 
+                               placeholder="Tìm kiếm bài viết...">
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 justify-center md:justify-end w-full md:w-2/3" data-aos="fade-left">
+                        <button onclick="filterArticles('Tất cả')" class="category-btn bg-ali-red text-white px-5 py-2 rounded-full font-semibold text-sm transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">Tất cả</button>
+                        <button onclick="filterArticles('Facebook Ads')" class="category-btn bg-gray-100 text-gray-600 hover:bg-ali-light-red hover:text-ali-red px-5 py-2 rounded-full font-medium text-sm transition-all">Facebook Ads</button>
+                        <button onclick="filterArticles('Content')" class="category-btn bg-gray-100 text-gray-600 hover:bg-ali-light-red hover:text-ali-red px-5 py-2 rounded-full font-medium text-sm transition-all">Content</button>
+                        <button onclick="filterArticles('SEO')" class="category-btn bg-gray-100 text-gray-600 hover:bg-ali-light-red hover:text-ali-red px-5 py-2 rounded-full font-medium text-sm transition-all">SEO</button>
+                        <button onclick="filterArticles('Tools')" class="category-btn bg-gray-100 text-gray-600 hover:bg-ali-light-red hover:text-ali-red px-5 py-2 rounded-full font-medium text-sm transition-all">Tools</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-ali-gray">
+            <div class="container mx-auto px-4 xl:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <div class="lg:col-span-2">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="articles-container">
+                            
+                            <div class="article-item group h-full" data-category="Facebook Ads" data-aos="fade-up">
+                                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col overflow-hidden">
+                                    
+                                    <a href="chi-tiet-tin-tuc.html" class="relative overflow-hidden h-52 block">
+                                        <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=600&auto=format&fit=crop" 
+                                            alt="Chiến lược Facebook Ads"
+                                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                                        <span class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-lg shadow-md uppercase">Facebook Ads</span>
+                                    </a>
+
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <div class="flex items-center text-xs text-gray-500 mb-3 space-x-2">
+                                            <span><i class="bi bi-calendar3 mr-1"></i> 04/12/2025</span>
+                                            <span class="text-gray-300">|</span>
+                                            <span><i class="bi bi-person mr-1"></i> Admin</span>
+                                        </div>
+
+                                        <h3 class="text-xl font-bold text-ali-dark mb-3 leading-snug">
+                                            <a href="chi-tiet-tin-tuc.html" class="hover:text-ali-red transition-colors">Kháng nghị tài khoản 902 thành công 100%</a>
+                                        </h3>
+
+                                        <p class="text-gray-600 text-sm mb-5 line-clamp-3">Hướng dẫn chi tiết quy trình kháng nghị dạng 902, các mẫu câu thần thánh giúp về tài khoản nhanh chóng và an toàn.</p>
+                                        
+                                        <div class="mt-auto">
+                                            <a href="chi-tiet-tin-tuc.html" class="group/btn w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-ali-red text-ali-red font-semibold text-sm transition-all duration-300 hover:bg-ali-red hover:text-white hover:shadow-md">
+                                                Đọc tiếp 
+                                                <i class="bi bi-arrow-right ml-2 transform transition-transform duration-300 group-hover/btn:translate-x-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="article-item group h-full" data-category="SEO" data-aos="fade-up" data-aos-delay="100">
+                                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 h-full flex flex-col overflow-hidden">
+                                    <a href="#" class="relative overflow-hidden h-52 block">
+                                        <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                                        <span class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-lg shadow-md uppercase">SEO</span>
+                                    </a>
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <div class="flex items-center text-xs text-gray-500 mb-3 space-x-2">
+                                            <span><i class="bi bi-calendar3 mr-1"></i> 02/12/2025</span>
+                                            <span class="text-gray-300">|</span>
+                                            <span><i class="bi bi-person mr-1"></i> Tuấn SEO</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-ali-dark mb-3 leading-snug">
+                                            <a href="#" class="hover:text-ali-red transition-colors">Xu hướng SEO 2025: AI và E-E-A-T</a>
+                                        </h3>
+                                        <p class="text-gray-600 text-sm mb-4 line-clamp-3">Google cập nhật thuật toán liên tục. Hãy tìm hiểu cách tối ưu trải nghiệm người dùng và sử dụng AI hiệu quả.</p>
+                                        <div class="mt-auto">
+                                            <a href="chi-tiet-tin-tuc.html" class="group/btn w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-ali-red text-ali-red font-semibold text-sm transition-all duration-300 hover:bg-ali-red hover:text-white hover:shadow-md">
+                                                Đọc tiếp 
+                                                <i class="bi bi-arrow-right ml-2 transform transition-transform duration-300 group-hover/btn:translate-x-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                             <div class="article-item group h-full" data-category="Content" data-aos="fade-up" data-aos-delay="200">
+                                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 h-full flex flex-col overflow-hidden">
+                                    <a href="#" class="relative overflow-hidden h-52 block">
+                                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                                        <span class="absolute top-4 left-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-lg shadow-md uppercase">Content</span>
+                                    </a>
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <div class="flex items-center text-xs text-gray-500 mb-3 space-x-2">
+                                            <span><i class="bi bi-calendar3 mr-1"></i> 01/12/2025</span>
+                                            <span class="text-gray-300">|</span>
+                                            <span><i class="bi bi-person mr-1"></i> Lan Content</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-ali-dark mb-3 leading-snug">
+                                            <a href="#" class="hover:text-ali-red transition-colors">Công thức viết tiêu đề "Thôi miên"</a>
+                                        </h3>
+                                        <p class="text-gray-600 text-sm mb-4 line-clamp-3">Tổng hợp 100+ mẫu tiêu đề thu hút click ngay lập tức. Áp dụng cho bài post Facebook, Email Marketing và Blog.</p>
+                                        <div class="mt-auto">
+                                            <a href="chi-tiet-tin-tuc.html" class="group/btn w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-ali-red text-ali-red font-semibold text-sm transition-all duration-300 hover:bg-ali-red hover:text-white hover:shadow-md">
+                                                Đọc tiếp 
+                                                <i class="bi bi-arrow-right ml-2 transform transition-transform duration-300 group-hover/btn:translate-x-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                             <div class="article-item group h-full" data-category="Tools" data-aos="fade-up" data-aos-delay="300">
+                                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 h-full flex flex-col overflow-hidden">
+                                    <a href="#" class="relative overflow-hidden h-52 block">
+                                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                                        <span class="absolute top-4 left-4 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-lg shadow-md uppercase">Tools</span>
+                                    </a>
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <div class="flex items-center text-xs text-gray-500 mb-3 space-x-2">
+                                            <span><i class="bi bi-calendar3 mr-1"></i> 28/11/2025</span>
+                                            <span class="text-gray-300">|</span>
+                                            <span><i class="bi bi-person mr-1"></i> Admin</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-ali-dark mb-3 leading-snug">
+                                            <a href="#" class="hover:text-ali-red transition-colors">Top 5 Công cụ Spy Ads đối thủ</a>
+                                        </h3>
+                                        <p class="text-gray-600 text-sm mb-4 line-clamp-3">Đánh giá chi tiết các công cụ BigSpy, AdSpy... Giúp bạn tìm ra Winning Product và Creative chỉ trong vài phút.</p>
+                                        <div class="mt-auto">
+                                            <a href="chi-tiet-tin-tuc.html" class="group/btn w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-ali-red text-ali-red font-semibold text-sm transition-all duration-300 hover:bg-ali-red hover:text-white hover:shadow-md">
+                                                Đọc tiếp 
+                                                <i class="bi bi-arrow-right ml-2 transform transition-transform duration-300 group-hover/btn:translate-x-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="no-results" class="hidden text-center py-12">
+                            <div class="inline-block p-4 rounded-full bg-white shadow-sm mb-4">
+                                <i class="bi bi-search text-3xl text-gray-300"></i>
+                            </div>
+                            <p class="text-gray-500 font-medium">Không tìm thấy bài viết nào phù hợp.</p>
+                        </div>
+
+                        <div class="mt-12 flex justify-center items-center gap-2">
+                            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 bg-white hover:text-ali-red hover:border-ali-red transition"><i class="bi bi-chevron-left"></i></button>
+                            <span class="w-10 h-10 flex items-center justify-center rounded-lg bg-ali-red text-white font-bold shadow-md">1</span>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 bg-white hover:text-ali-red hover:border-ali-red transition font-medium">2</button>
+                            <span class="w-10 h-10 flex items-center justify-center text-gray-400">...</span>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 bg-white hover:text-ali-red hover:border-ali-red transition"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <aside class="col-span-1 space-y-8">
+                        
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6" data-aos="fade-left">
+                            <h4 class="text-lg font-bold text-ali-dark mb-4 border-l-4 border-ali-red pl-3 uppercase tracking-wide">Từ Khóa Hot</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="#" class="px-3 py-1.5 bg-ali-gray text-gray-600 border border-gray-200 rounded-lg text-xs font-semibold hover:bg-ali-red hover:text-white hover:border-ali-red transition-all">#Marketing</a>
+                                <a href="#" class="px-3 py-1.5 bg-ali-gray text-gray-600 border border-gray-200 rounded-lg text-xs font-semibold hover:bg-ali-red hover:text-white hover:border-ali-red transition-all">#Tips</a>
+                                <a href="#" class="px-3 py-1.5 bg-ali-gray text-gray-600 border border-gray-200 rounded-lg text-xs font-semibold hover:bg-ali-red hover:text-white hover:border-ali-red transition-all">#Facebook</a>
+                                <a href="#" class="px-3 py-1.5 bg-ali-gray text-gray-600 border border-gray-200 rounded-lg text-xs font-semibold hover:bg-ali-red hover:text-white hover:border-ali-red transition-all">#TiktokAds</a>
+                                <a href="#" class="px-3 py-1.5 bg-ali-gray text-gray-600 border border-gray-200 rounded-lg text-xs font-semibold hover:bg-ali-red hover:text-white hover:border-ali-red transition-all">#SEO</a>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-[#d40511] to-[#a0040d] rounded-2xl shadow-lg p-8 text-white text-center relative overflow-hidden" data-aos="fade-left" data-aos-delay="100">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-24 h-24 rounded-full bg-white opacity-10"></div>
+                            
+                            <i class="bi bi-envelope-paper text-4xl text-ali-gold mb-4 block"></i>
+                            <h4 class="text-xl font-bold mb-2">Đăng Ký Nhận Tin</h4>
+                            <p class="text-white/90 text-sm mb-6">Nhận bí kíp marketing và ưu đãi mới nhất từ Ali Digital.</p>
+                            <form class="space-y-3">
+                                <input type="email" placeholder="Email của bạn" class="w-full px-4 py-3 rounded-xl text-gray-900 border-none outline-none focus:ring-2 focus:ring-ali-gold placeholder-gray-400 text-sm">
+                                <button type="button" class="w-full py-3 rounded-xl bg-ali-gold text-ali-red font-bold text-sm hover:bg-white transition-all shadow-md uppercase tracking-wider">Đăng Ký Ngay</button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6" data-aos="fade-left" data-aos-delay="200">
+                            <h4 class="text-lg font-bold text-ali-dark mb-6 border-l-4 border-ali-red pl-3 uppercase tracking-wide">Bài Viết Mới</h4>
+                            <div class="flex flex-col space-y-5">
+                                <a href="#" class="group flex gap-4 items-start">
+                                    <div class="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                    </div>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-ali-dark group-hover:text-ali-red transition line-clamp-2 mb-1">Chiến lược giá thầu Facebook 2024</h5>
+                                        <span class="text-xs text-gray-500 flex items-center"><i class="bi bi-clock mr-1"></i> 20/11/2025</span>
+                                    </div>
+                                </a>
+                                <hr class="border-gray-100">
+                                <a href="#" class="group flex gap-4 items-start">
+                                    <div class="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                    </div>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-ali-dark group-hover:text-ali-red transition line-clamp-2 mb-1">Cách xây dựng hệ thống PBN vệ tinh</h5>
+                                        <span class="text-xs text-gray-500 flex items-center"><i class="bi bi-clock mr-1"></i> 18/11/2025</span>
+                                    </div>
+                                </a>
+                                <hr class="border-gray-100">
+                                <a href="#" class="group flex gap-4 items-start">
+                                    <div class="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden relative">
+                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                                    </div>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-ali-dark group-hover:text-ali-red transition line-clamp-2 mb-1">Tool Seeding tự động tốt nhất</h5>
+                                        <span class="text-xs text-gray-500 flex items-center"><i class="bi bi-clock mr-1"></i> 15/11/2025</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-gradient-to-r from-[#d40511] to-[#a0040d] text-center">
+            <div class="container mx-auto px-4" data-aos="zoom-in">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Bạn Cần Tư Vấn Chiến Lược?</h2>
+                    <p class="text-lg md:text-xl mb-10 text-white/90">
+                        Đội ngũ chuyên gia của Ali Digital luôn sẵn sàng hỗ trợ giải đáp mọi thắc mắc của bạn.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="lien-he.html" class="px-8 py-3 bg-ali-gold text-ali-red font-bold rounded-full hover:bg-white transition-all duration-300 shadow-lg">
+                            Liên Hệ Ngay
+                        </a>
+                        <a href="khoa-hoc.html" class="px-8 py-3 bg-transparent border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-ali-red transition-all duration-300">
+                            Xem Khóa Học
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../src/js/loader.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 120,
+        });
+    </script>
+
+</body>
+</html>
